@@ -22,6 +22,8 @@ import {
   type ReviewItem,
 } from './components/ReviewsSection';
 import { StarRating } from './components/StarRating';
+import { BrochureBook } from './components/BrochureBook';
+import { FuturaConcierge } from './components/FuturaConcierge';
 
 const REVIEWS_STORAGE_KEY = 'futura_reviews_v1';
 
@@ -648,6 +650,9 @@ export default function App() {
           </div>
         </section>
 
+        {/* THE FUTURA BOOK — Brochure digitale 3D interattiva */}
+        <BrochureBook />
+
         {/* 6. SICUREZZA E SOSTENIBILITÀ */}
         <section id="sostenibilita" className="py-24 md:py-32 bg-[#F7F7F4]">
           <div className="max-w-[1280px] mx-auto px-6 md:px-10">
@@ -767,6 +772,8 @@ export default function App() {
         onClose={() => setSelectedDestination(null)}
         onPlanDestination={handlePlanDestination}
       />
+
+      <FuturaConcierge />
     </div>
   );
 }
