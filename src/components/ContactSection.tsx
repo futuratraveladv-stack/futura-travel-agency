@@ -6,10 +6,12 @@ interface SavedInquiry {
   id: string;
   fullName: string;
   email: string;
+  phone?: string;
   destination: string;
   experience: string;
   period: string;
   travelers: string;
+  message?: string;
   createdAt: string;
 }
 
@@ -100,10 +102,12 @@ export function ContactSection({
       id: `FUT-${String(Date.now()).slice(-5)}`,
       fullName: fullName.trim(),
       email: email.trim(),
+      phone: phone.trim() || undefined,
       destination,
       experience,
       period: period.trim() || 'Periodo flessibile',
       travelers,
+      message: message.trim(),
       createdAt: new Date().toLocaleDateString('it-IT', {
         day: '2-digit',
         month: 'long',
@@ -249,6 +253,22 @@ export function ContactSection({
                     <dt className="text-[#5E6A6E] text-[12.5px] mb-0.5">Viaggiatori</dt>
                     <dd className="font-medium text-[#20292C]">{submittedRecord.travelers}</dd>
                   </div>
+                  {submittedRecord.phone && (
+                    <div className="sm:col-span-2">
+                      <dt className="text-[#5E6A6E] text-[12.5px] mb-0.5">Telefono</dt>
+                      <dd className="font-medium text-[#20292C]">{submittedRecord.phone}</dd>
+                    </div>
+                  )}
+                  {submittedRecord.message && (
+                    <div className="sm:col-span-2">
+                      <dt className="text-[#5E6A6E] text-[12.5px] mb-0.5">
+                        Desideri di viaggio e note aggiuntive
+                      </dt>
+                      <dd className="font-medium text-[#20292C] whitespace-pre-line">
+                        {submittedRecord.message}
+                      </dd>
+                    </div>
+                  )}
                 </dl>
 
                 <div className="flex flex-wrap items-center gap-4">
@@ -256,7 +276,21 @@ export function ContactSection({
                     href={`mailto:futuratraveladv@gmail.com?subject=${encodeURIComponent(
                       `Richiesta viaggio su misura — ${submittedRecord.destination} (${submittedRecord.id})`
                     )}&body=${encodeURIComponent(
-                      `Buongiorno FUTURA,\n\nNome: ${submittedRecord.fullName}\nEmail: ${submittedRecord.email}\nDestinazione: ${submittedRecord.destination}\nEsperienza: ${submittedRecord.experience}\nPeriodo: ${submittedRecord.period}\nViaggiatori: ${submittedRecord.travelers}\n`
+                      [
+                        'Buongiorno FUTURA,',
+                        '',
+                        `Riferimento: ${submittedRecord.id}`,
+                        `Nome e cognome: ${submittedRecord.fullName}`,
+                        `Email: ${submittedRecord.email}`,
+                        `Telefono: ${submittedRecord.phone || 'Non indicato'}`,
+                        `Destinazione: ${submittedRecord.destination}`,
+                        `Esperienza: ${submittedRecord.experience}`,
+                        `Periodo indicativo: ${submittedRecord.period}`,
+                        `Viaggiatori: ${submittedRecord.travelers}`,
+                        '',
+                        'Desideri di viaggio e note aggiuntive:',
+                        submittedRecord.message || 'Nessuna nota aggiuntiva',
+                      ].join('\n')
                     )}`}
                     className="inline-flex items-center gap-2 px-5 py-3 bg-[#007B88] text-white text-[13.5px] font-medium rounded-sm hover:bg-[#00616B] transition-colors whitespace-nowrap"
                   >
