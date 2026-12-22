@@ -1,0 +1,6 @@
+{
+  "name": "FUTURA Travel Agency",
+  "description": "FUTURA — Il mondo, oltre ogni aspettativa. Agenzia di viaggi di lusso su misura, esperienze esclusive, autentiche e sostenibili in tutti i continenti.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
