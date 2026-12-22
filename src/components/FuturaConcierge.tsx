@@ -71,11 +71,15 @@ export function FuturaConcierge() {
       .filter((msg) => !msg.isError && msg.id !== 'welcome')
       .map((msg) => ({ role: msg.role, text: msg.text }));
 
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 28000);
+
     try {
       const response = await fetch('/api/concierge', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messages: apiMessages }),
+        signal: controller.signal,
       });
 
       const data = (await response.json().catch(() => ({}))) as {
@@ -116,6 +120,7 @@ export function FuturaConcierge() {
         },
       ]);
     } finally {
+      window.clearTimeout(timeoutId);
       setIsLoading(false);
     }
   };
